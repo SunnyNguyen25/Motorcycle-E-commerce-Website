@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - BKMotor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="fas fa-motorcycle me-2" style="font-size: 2rem; color: #FFCA2C;"></i>
+                <span class="fw-bold" style="font-size: 1.5rem;">BKMotor</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-3" href="/">Trang Chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-3" href="/vehicles">Sản Phẩm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-3" href="/#about">Về Chúng Tôi</a>
+                    </li>
+                    
+                    <!-- Shopping Cart Icon (always visible) -->
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-3 position-relative" href="/cart" id="cartIcon">
+                            <i class="fas fa-shopping-cart" style="font-size: 1.3rem;"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount" style="display: none; font-size: 0.7rem;">
+                                0
+                            </span>
+                        </a>
+                    </li>
+                    
+                    <!-- Profile Dropdown (always visible) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold px-3 d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle me-2" style="font-size: 1.3rem;"></i>
+                            <span id="userDisplayName">Login</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown" id="profileMenu">
+                            <!-- When not logged in -->
+                            <li class="auth-menu-item">
+                                <a class="dropdown-item" href="/login">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Đăng Nhập
+                                </a>
+                            </li>
+                            <li class="auth-menu-item">
+                                <a class="dropdown-item" href="/register">
+                                    <i class="fas fa-user-plus me-2"></i>Đăng Ký
+                                </a>
+                            </li>
+                            
+                            <!-- When logged in -->
+                            <li class="user-menu-item" style="display: none;">
+                                <h6 class="dropdown-header" id="userFullName">Tên người dùng</h6>
+                            </li>
+                            <li class="user-menu-item" style="display: none;">
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li class="user-menu-item" style="display: none;">
+                                <a class="dropdown-item" href="/profile">
+                                    <i class="fas fa-user me-2"></i>Thông tin cá nhân
+                                </a>
+                            </li>
+                            <li class="user-menu-item" style="display: none;">
+                                <a class="dropdown-item" href="/my-orders">
+                                    <i class="fas fa-shopping-bag me-2"></i>Đơn hàng của tôi
+                                </a>
+                            </li>
+                            <li class="user-menu-item" style="display: none;">
+                                <a class="dropdown-item" href="/wishlist">
+                                    <i class="fas fa-heart me-2"></i>Danh sách yêu thích
+                                </a>
+                            </li>
+                            <li class="user-menu-item" style="display: none;">
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li class="user-menu-item" style="display: none;">
+                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Đăng Xuất
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Content -->
+    <div class="checkout-container">
+        <div class="mb-4">
+            <h2 class="mb-1">Thanh Toán</h2>
+            <p class="text-muted">Vui lòng điền đầy đủ thông tin để hoàn tất đơn hàng</p>
+        </div>
+
+        <div class="row">
+            <!-- Left Column: Shipping Info & Payment -->
+            <div class="col-lg-7">
+                <!-- Shipping Information -->
+                <div class="checkout-section">
+                    <div class="section-title">
+                        <i class="fas fa-shipping-fast"></i>
+                        Thông Tin Giao Hàng
+                    </div>
+                    <form id="checkoutForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="customerName" class="form-label">
+                                    Họ và Tên <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="customerName" required disabled>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="customerPhone" class="form-label">
+                                    Số Điện Thoại <span class="required">*</span>
+                                </label>
+                                <input type="tel" class="form-control" id="customerPhone" required disabled>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="customerEmail" class="form-label">
+                                Email <span class="required">*</span>
+                            </label>
+                            <input type="email" class="form-control" id="customerEmail" required disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label for="customerAddress" class="form-label">
+                                Địa Chỉ Giao Hàng <span class="required">*</span>
+                            </label>
+                            <textarea class="form-control" id="customerAddress" rows="3" required disabled></textarea>
+                        </div>
+                        <!-- <div class="mb-3">
+                            <label for="orderNote" class="form-label">Ghi Chú Đơn Hàng</label>
+                            <textarea class="form-control" id="orderNote" rows="2" placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn."></textarea>
+                        </div> -->
+                    </form>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="checkout-section">
+                    <div class="section-title">
+                        <i class="fas fa-credit-card"></i>
+                        Phương Thức Thanh Toán
+                    </div>
+                    <div class="payment-methods">
+                        <!-- <div class="payment-method active" data-method="cod">
+                            <label class="payment-method-content w-100">
+                                <input type="radio" name="paymentMethod" value="cod" checked>
+                                <div class="payment-method-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="payment-method-info">
+                                    <h6>Thanh toán khi nhận hàng (COD)</h6>
+                                    <p>Thanh toán bằng tiền mặt khi nhận hàng</p>
+                                </div>
+                            </label>
+                        </div> -->
+
+                        <div class="payment-method active" data-method="bank">
+                            <label class="payment-method-content w-100">
+                                <input type="radio" name="paymentMethod" value="bank" checked>
+                                <div class="payment-method-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div class="payment-method-info">
+                                    <h6>Chuyển khoản ngân hàng</h6>
+                                    <p>Chuyển khoản qua ngân hàng</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- <div class="payment-method" data-method="momo">
+                            <label class="payment-method-content w-100">
+                                <input type="radio" name="paymentMethod" value="momo">
+                                <div class="payment-method-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="payment-method-info">
+                                    <h6>Ví MoMo</h6>
+                                    <p>Thanh toán qua ví điện tử MoMo</p>
+                                </div>
+                            </label>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="col-lg-5">
+                <div class="checkout-section">
+                    <div class="section-title">
+                        <i class="fas fa-receipt"></i>
+                        Đơn Hàng Của Bạn
+                    </div>
+
+                    <!-- Order Items -->
+                    <div id="orderItems" class="mb-4">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">0 ₫</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Giảm giá:</span>
+                            <span id="discount" class="text-danger">0 ₫</span>
+                        </div>
+                        
+                        <!-- Voucher Section -->
+                        <div class="voucher-section mt-3 mb-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="voucherInput" placeholder="Nhập mã voucher" readonly>
+                                <button class="btn btn-outline-primary" type="button" id="selectVoucherBtn">
+                                    <i class="fas fa-ticket-alt me-1"></i>Chọn
+                                </button>
+                            </div>
+                            <div id="voucherApplied" class="mt-2 d-none">
+                                <div class="alert alert-success py-2 d-flex justify-content-between align-items-center">
+                                    <span><i class="fas fa-check-circle me-2"></i><span id="appliedVoucherCode"></span> - Giảm <span id="appliedVoucherAmount"></span></span>
+                                    <button class="btn btn-sm btn-link text-danger p-0" id="removeVoucherBtn">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Giảm voucher:</span>
+                            <span id="voucherDiscount" class="text-success">0 ₫</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển:</span>
+                            <span id="shippingFee">Miễn phí</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Tổng cộng:</span>
+                            <span id="grandTotal">0 ₫</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary w-100 mt-4 btn-lg" id="placeOrderBtn">
+                        <i class="fas fa-check-circle me-2"></i>Đặt Hàng
+                    </button>
+
+                    <a href="/cart" class="btn btn-outline-secondary w-100 mt-3">
+                        <i class="fas fa-arrow-left me-2"></i>Quay Lại Giỏ Hàng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voucher Selection Modal -->
+    <div class="modal fade" id="voucherModal" tabindex="-1" aria-labelledby="voucherModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="voucherModalLabel">
+                        <i class="fas fa-ticket-alt me-2"></i>Chọn Voucher
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="voucherLoading" class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Đang tải...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Đang tải voucher...</p>
+                    </div>
+                    <div id="voucherList" class="d-none">
+                        <!-- Vouchers will be loaded here -->
+                    </div>
+                    <div id="voucherEmpty" class="text-center py-4 d-none">
+                        <i class="fas fa-ticket-alt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Không có voucher khả dụng</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-motorcycle me-2"></i>BKMotor
+                    </h5>
+                    <p class="text-white-50">Đại lý xe máy uy tín, chất lượng hàng đầu Việt Nam.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Liên Hệ</h5>
+                    <p class="text-white-50">
+                        <i class="fas fa-map-marker-alt me-2"></i>268 Lý Thường Kiệt, Phường 14, Quận 10, TP.HCM<br>
+                        <i class="fas fa-phone me-2"></i>(028) 3865 4321<br>
+                        <i class="fas fa-envelope me-2"></i>bkmotor@hcmut.edu.vn
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Theo Dõi Chúng Tôi</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white-50"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-white-50">
+            <div class="text-center text-white-50">
+                <p class="mb-0">&copy; 2024 BKMotor. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- QR Payment Modal -->
+    <div class="modal fade" id="qrPaymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-qrcode me-2 text-primary"></i>
+                        Quét Mã QR Để Thanh Toán
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <!-- Timer -->
+                    <div class="alert alert-warning mb-4">
+                        <i class="fas fa-clock me-2"></i>
+                        <span>Thời gian: <strong id="qrTimer">10:00</strong></span>
+                    </div>
+
+                    <!-- QR Code -->
+                    <div class="qr-container mb-4">
+                        <img id="qrCodeImage" src="" alt="QR Code" class="img-fluid" style="max-width: 300px; border: 2px solid #ddd; border-radius: 10px;">
+                    </div>
+
+                    <!-- Bank Info -->
+                    <div class="bank-info text-start bg-light p-3 rounded">
+                        <h6 class="fw-bold mb-3">Thông Tin Chuyển Khoản:</h6>
+                        <div class="mb-2">
+                            <small class="text-muted">Ngân hàng:</small>
+                            <div class="fw-semibold" id="bankName">-</div>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Số tài khoản:</small>
+                            <div class="fw-semibold" id="bankAccountNo">-</div>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Chủ tài khoản:</small>
+                            <div class="fw-semibold" id="bankAccountName">-</div>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Số tiền:</small>
+                            <div class="fw-semibold text-danger" id="bankAmount">-</div>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Nội dung:</small>
+                            <div class="fw-semibold" id="bankContent">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div id="paymentStatusMessage" class="mt-3" style="display: none;"></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/checkout.js"></script>
+</body>
+</html>
